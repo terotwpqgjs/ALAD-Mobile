@@ -16,6 +16,7 @@ import android.os.Looper
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.alad.app.core.audio.AudioCaptureManager
+import com.alad.app.core.audio.AudioEnhancer
 import com.alad.app.core.audio.AudioPlayerManager
 import com.alad.app.core.audio.AudioUtils
 import com.alad.app.core.network.ALADWebSocketManager
@@ -271,9 +272,12 @@ class AudioDubbingForegroundService : Service() {
                 audioCaptureManager = AudioCaptureManager()
                 val appUid = applicationInfo.uid
 
+                // Boosts quiet / distant speech before it is sent for translation.
+                val audioEnhancer = AudioEnhancer()
+
                 mediaProjection?.let { projection ->
                     audioCaptureManager?.startCapture(projection, appUid) { pcmData ->
-                        webSocketManager?.sendAudioData(pcmData)
+                        webSocketManager?.sendAudioData(audioEnhancer.process(pcmData))
 
                         // Process RMS and smoothed amplitude via decoupled AudioUtils
                         val currentAmp = DubbingSessionRepository.audioAmplitude.value
