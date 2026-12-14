@@ -27,6 +27,12 @@ class ALADWebSocketManager(private val client: OkHttpClient) {
         // Lower = less delay but choppier sentences and more filler words. Good range: 1500..2500.
         private const val CHUNK_INTERVAL_MS = 2000L
 
+        // true  = a chosen dialect uses the general Live model (follows the dialect, but works
+        //         in turns: it can cut a translation when another speaker starts, and may miss parts).
+        // false = ALWAYS use the dedicated translate model, like the original app: continuous,
+        //         no cuts, no missing sentences, but it does NOT follow dialect instructions.
+        private const val USE_DIALECT_MODEL = false
+
         // Auto-reconnect: 300ms, 600ms, 1.2s, 2.4s, 4.8s, then 5s between tries.
         private const val RECONNECT_BASE_DELAY_MS = 300L
         private const val RECONNECT_MAX_DELAY_MS = 5000L
@@ -316,7 +322,7 @@ class ALADWebSocketManager(private val client: OkHttpClient) {
 
         // Dialect selected -> general Live model (follows instructions, slower).
         // No dialect -> dedicated translate model (fast streaming, ignores instructions).
-        val useDialectModel = dialectInstruction.isNotEmpty()
+        val useDialectModel = USE_DIALECT_MODEL && dialectInstruction.isNotEmpty()
         chunkingEnabled = useDialectModel
 
         val instructionText = "You are a live simultaneous interpreter dubbing the audio you hear. " +
