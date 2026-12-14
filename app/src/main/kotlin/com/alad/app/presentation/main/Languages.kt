@@ -39,7 +39,7 @@ data class DialectOption(
 val supportedDialects: Map<String, List<DialectOption>> = mapOf(
     "ar" to listOf(
         DialectOption("ar-STANDARD", "🌍 Modern Standard (فصحی)", "Speak in clear Modern Standard Arabic (Fusha)"),
-        DialectOption("ar-EG", "🇪🇬 Egyptian (مصری)", "Speak and translate using everyday Egyptian Arabic dialect (Masri) and local idioms"),
+        DialectOption("ar-IQ", "🇮🇶 Iraqi (عراقي)", "Translate into Iraqi Arabic (Baghdadi dialect) for the ENTIRE session. EVERY sentence must be in Iraqi dialect, even short ones, and you must never drift into Egyptian, Gulf, Levantine or Modern Standard Arabic. Iraqi features to use: شلون (how), شنو (what), وين (where), ليش (why), شكد (how much), اكو and ماكو (there is and there is not), هسه (now), هواية (a lot), زين (good), خوش (nice), اريد (I want), گال and گلت (said, with گ for qaf), چان (was), دا plus verb for ongoing action like دا اكتب, راح plus verb for the future, هاي and هذا and هذول (this and these), يمعود, عيوني, شلونك. Never use Egyptian words such as ده دي إزاي عايز كده بقى دلوقتي مش فين. Never use Gulf words such as وش ايش الحين ابغى. Never use Levantine words such as شو هلق كتير بدي"),        DialectOption("ar-EG", "🇪🇬 Egyptian (مصری)", "Speak and translate using everyday Egyptian Arabic dialect (Masri) and local idioms"),
         DialectOption("ar-SA", "🇸🇦 Gulf / Saudi (خلیجی / سعودی)", "Speak and translate using Gulf / Saudi Arabian dialect (Khaliji)"),
         DialectOption("ar-MA", "🇲🇦 Moroccan (مراکشی / داریجة)", "Speak and translate using Moroccan Arabic (Darija)"),
         DialectOption("ar-DZ", "🇩🇿 Algerian (الجزایری)", "Speak and translate using Algerian Arabic dialect (Derja)"),
